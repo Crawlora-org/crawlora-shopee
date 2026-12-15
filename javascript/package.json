@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/shopee",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Shopee API. Access regional storefronts, categories, flash sales, shop discovery, and search hints.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=shopee-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-shopee/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "shopee", "shopee-api", "shopee-scraper", "shopee-data", "shopee-regional-storefronts", "shopee-categories", "shopee-flash-sales", "shopee-shop-discovery", "shopee-search-hints"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-shopee",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

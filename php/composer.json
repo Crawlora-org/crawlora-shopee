@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/shopee",
+  "description": "PHP client for Crawlora's hosted Shopee API. Access regional storefronts, categories, flash sales, shop discovery, and search hints.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "shopee",
+    "shopee-api",
+    "shopee-scraper",
+    "shopee-data",
+    "shopee-regional-storefronts",
+    "shopee-categories",
+    "shopee-flash-sales",
+    "shopee-shop-discovery",
+    "shopee-search-hints"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Shopee\\": "src/Crawlora/Shopee/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Shopee\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=shopee-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-shopee",
+    "docs": "https://github.com/Crawlora-org/crawlora-shopee/blob/main/php/README.md"
+  }
+}

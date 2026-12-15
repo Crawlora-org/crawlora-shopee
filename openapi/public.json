@@ -1,0 +1,2488 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "shopee.Banner": {
+      "properties": {
+        "banner_id": {
+          "example": 265864,
+          "type": "integer"
+        },
+        "campaign_unit_id": {
+          "type": "integer"
+        },
+        "end_time": {
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "slot_id": {
+          "type": "integer"
+        },
+        "start_time": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.BannersResponse": {
+      "properties": {
+        "banners": {
+          "items": {
+            "$ref": "#/definitions/shopee.Banner"
+          },
+          "type": "array"
+        },
+        "ratio": {
+          "example": 3.3333333,
+          "type": "number"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "slot": {
+          "example": "HOME_CAROUSEL_01",
+          "type": "string"
+        },
+        "space_key": {
+          "example": "PC-MY-HOME_CAROUSEL_01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shopee.CategoryNode"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "total_roots": {
+          "example": 25,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.CategoryDetail": {
+      "properties": {
+        "category_id": {
+          "example": 11000979,
+          "type": "integer"
+        },
+        "display_names": {
+          "items": {
+            "$ref": "#/definitions/shopee.LocalizedName"
+          },
+          "type": "array"
+        },
+        "image": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "name": {
+          "example": "Mobile & Accessories",
+          "type": "string"
+        },
+        "parent_category_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.CategoryDetailResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shopee.CategoryDetail"
+          },
+          "type": "array"
+        },
+        "catids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.CategoryNode": {
+      "properties": {
+        "category_id": {
+          "example": 11000979,
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/shopee.CategoryNode"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "example": "Mobile & Accessories",
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "level": {
+          "example": 1,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Mobile & Accessories",
+          "type": "string"
+        },
+        "parent_category_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FlashSaleItem": {
+      "properties": {
+        "category_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "discount": {
+          "example": "31%",
+          "type": "string"
+        },
+        "end_time": {
+          "type": "integer"
+        },
+        "flash_sale_stock": {
+          "type": "integer"
+        },
+        "historical_sold": {
+          "example": 28759,
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "item_id": {
+          "example": 18893260244,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "official_shop": {
+          "type": "boolean"
+        },
+        "price": {
+          "example": 188.1,
+          "type": "number"
+        },
+        "price_before_discount": {
+          "example": 272.32,
+          "type": "number"
+        },
+        "promo_name": {
+          "type": "string"
+        },
+        "rating": {
+          "example": 4.73,
+          "type": "number"
+        },
+        "rating_count": {
+          "example": 11806,
+          "type": "integer"
+        },
+        "shop_id": {
+          "example": 1002453997,
+          "type": "integer"
+        },
+        "shopee_choice": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "type": "integer"
+        },
+        "stock": {
+          "example": 513,
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FlashSaleResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/shopee.FlashSaleItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "session": {
+          "$ref": "#/definitions/shopee.FlashSaleSession"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FlashSaleSession": {
+      "properties": {
+        "end_time": {
+          "type": "integer"
+        },
+        "promotion_id": {
+          "type": "integer"
+        },
+        "start_time": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterBlock": {
+      "properties": {
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterSection"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterLink": {
+      "properties": {
+        "text": {
+          "example": "Help Centre",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterMedia": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterQR": {
+      "properties": {
+        "extra_images": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterMedia"
+          },
+          "type": "array"
+        },
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterResponse": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterBlock"
+          },
+          "type": "array"
+        },
+        "layout_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "layout_name": {
+          "example": "Default Layout",
+          "type": "string"
+        },
+        "mobile_blocks": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterBlock"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterSection": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterMedia"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterLink"
+          },
+          "type": "array"
+        },
+        "qr": {
+          "$ref": "#/definitions/shopee.FooterQR"
+        },
+        "simple": {
+          "$ref": "#/definitions/shopee.FooterSimple"
+        },
+        "social_media": {
+          "items": {
+            "$ref": "#/definitions/shopee.FooterMedia"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "CUSTOMER SERVICE",
+          "type": "string"
+        },
+        "type": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.FooterSimple": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeBanner": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeCampaign": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shopee.HomeCategory"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "total": {
+          "example": 25,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeCategory": {
+      "properties": {
+        "category_id": {
+          "example": 11000979,
+          "type": "integer"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "level": {
+          "example": 1,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Mobile & Accessories",
+          "type": "string"
+        },
+        "parent_category_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeLiveSession": {
+      "properties": {
+        "cover": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "integer"
+        },
+        "shop_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "view_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeResponse": {
+      "properties": {
+        "banners": {
+          "items": {
+            "$ref": "#/definitions/shopee.HomeBanner"
+          },
+          "type": "array"
+        },
+        "campaigns": {
+          "items": {
+            "$ref": "#/definitions/shopee.HomeCampaign"
+          },
+          "type": "array"
+        },
+        "components": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "flash_sale": {
+          "items": {
+            "$ref": "#/definitions/shopee.FlashSaleItem"
+          },
+          "type": "array"
+        },
+        "live_sessions": {
+          "items": {
+            "$ref": "#/definitions/shopee.HomeLiveSession"
+          },
+          "type": "array"
+        },
+        "prefills": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "squares": {
+          "items": {
+            "$ref": "#/definitions/shopee.HomeSquare"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.HomeSquare": {
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.LocalizedName": {
+      "properties": {
+        "is_default": {
+          "type": "boolean"
+        },
+        "lang": {
+          "example": "en",
+          "type": "string"
+        },
+        "value": {
+          "example": "Mobile & Accessories",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.LocationFiltersResponse": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/shopee.LocationGroup"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.LocationGroup": {
+      "properties": {
+        "group": {
+          "example": "E",
+          "type": "string"
+        },
+        "group_name": {
+          "type": "string"
+        },
+        "location_tag_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "locations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "translated_group": {
+          "type": "string"
+        },
+        "translated_locations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.MallCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shopee.MallCategory"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "total": {
+          "example": 24,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.MallCategory": {
+      "properties": {
+        "category_id": {
+          "example": 11000616,
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Muslim Fashion",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.MallShop": {
+      "properties": {
+        "brand_name": {
+          "type": "string"
+        },
+        "ctime": {
+          "type": "integer"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "logo_pc": {
+          "type": "string"
+        },
+        "name": {
+          "example": "ANTA Official Store",
+          "type": "string"
+        },
+        "redirect_url": {
+          "type": "string"
+        },
+        "shop_id": {
+          "example": 236986575,
+          "type": "integer"
+        },
+        "shop_type": {
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "username": {
+          "example": "antamalaysia.os",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.PrefillItem": {
+      "properties": {
+        "hint": {
+          "example": "Sign Up & Get Your First Order Free!",
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.PrefillsResponse": {
+      "properties": {
+        "prefills": {
+          "items": {
+            "$ref": "#/definitions/shopee.PrefillItem"
+          },
+          "type": "array"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SearchFilterGroup": {
+      "properties": {
+        "display_name": {
+          "example": "Brand",
+          "type": "string"
+        },
+        "dynamic": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "BRANDS",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/shopee.SearchFilterOption"
+          },
+          "type": "array"
+        },
+        "ui_type": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SearchFilterOption": {
+      "properties": {
+        "display_name": {
+          "example": "Wireless Earbuds",
+          "type": "string"
+        },
+        "name": {
+          "example": "Wireless Earbuds",
+          "type": "string"
+        },
+        "value": {
+          "example": "11000993",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SearchFiltersResponse": {
+      "properties": {
+        "category": {
+          "example": "11000979",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/shopee.SearchFilterGroup"
+          },
+          "type": "array"
+        },
+        "keyword": {
+          "example": "headphones",
+          "type": "string"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "shortcuts": {
+          "items": {
+            "$ref": "#/definitions/shopee.SearchFilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SearchHint": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "keyword": {
+          "example": "phone case",
+          "type": "string"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "record_type": {
+          "type": "integer"
+        },
+        "source_type": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SearchHintsResponse": {
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "hints": {
+          "items": {
+            "$ref": "#/definitions/shopee.SearchHint"
+          },
+          "type": "array"
+        },
+        "keyword": {
+          "example": "phone",
+          "type": "string"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "search_keyword_type": {
+          "type": "integer"
+        },
+        "version": {
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.ShopInfoResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "images": {
+          "type": "string"
+        },
+        "is_mart": {
+          "type": "boolean"
+        },
+        "is_ship_from_overseas": {
+          "type": "boolean"
+        },
+        "label_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "official_shop": {
+          "type": "boolean"
+        },
+        "rating_star": {
+          "example": 4.948498,
+          "type": "number"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "shop_id": {
+          "example": 52784309,
+          "type": "integer"
+        },
+        "shopee_verified": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.ShopsResponse": {
+      "properties": {
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "shops": {
+          "items": {
+            "$ref": "#/definitions/shopee.MallShop"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 632,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.SuggestResponse": {
+      "properties": {
+        "keyword": {
+          "example": "head",
+          "type": "string"
+        },
+        "region": {
+          "example": "my",
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.bannersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.BannersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.categoryDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.CategoryDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.flashSaleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.FlashSaleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.footerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.FooterResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.homeCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.HomeCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.homeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.HomeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.locationFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.LocationFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.mallCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.MallCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.prefillsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.PrefillsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.searchFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.SearchFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.searchHintsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.SearchHintsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.shopInfoResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.ShopInfoResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.shopsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.ShopsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopee.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopee.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/shopee/banners": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns homepage merchandising banners for one slot from the credential-free `api/v4/banner/batch_list_by_spaces` POST JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-banners",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Banner slot: HOME_CAROUSEL_01, HOME_SKINNY_01, HOME_NUZ_CAROUSEL_01, HOME_FLOATING, HOME_POPUP_01, HOME_MALL_01 (default HOME_CAROUSEL_01)",
+            "enum": [
+              "HOME_CAROUSEL_01",
+              "HOME_SKINNY_01",
+              "HOME_NUZ_CAROUSEL_01",
+              "HOME_FLOATING",
+              "HOME_POPUP_01",
+              "HOME_MALL_01"
+            ],
+            "in": "query",
+            "name": "slot",
+            "type": "string",
+            "x-example": "HOME_CAROUSEL_01"
+          },
+          {
+            "description": "Raw PC-<CC>-<SLOT> space key override",
+            "in": "query",
+            "name": "space_key",
+            "type": "string",
+            "x-example": "PC-MY-HOME_CAROUSEL_01"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.bannersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee homepage banners",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the full public category/navigation tree from Shopee's credential-free `api/v4/pages/get_category_tree` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-categories",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Shopee category tree",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/category-detail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns localized names, parent chain and images for up to 20 category ids from the credential-free `api/v4/search/get_fe_category_detail` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-category-detail",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Comma-separated category ids (max 20)",
+            "in": "query",
+            "name": "catids",
+            "required": true,
+            "type": "string",
+            "x-example": "11000979,11000993"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.categoryDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get localized Shopee category details",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/flash-sale": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the active flash-sale product window from Shopee's credential-free `api/v4/flash_sale/flash_sale_get_items` JSON. The window is a sampler of the active campaign, not a full catalogue enumeration. Public, credential-free endpoint.",
+        "operationId": "shopee-flash-sale",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Cards to return (1-60, default 20)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Pagination offset (0-based)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.flashSaleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Shopee flash-sale window",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/footer": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the site footer/navigation layout (help topics, about, payment/logistics partners, social links, app download) from the credential-free `api/v4/pages/get_footer_layout` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-footer",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.footerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Shopee footer layout",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/home": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the modular homepage feed (banners, category squares, campaigns, flash-sale cards, prefills, live sessions) from Shopee's credential-free `api/v4/native/homepage` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-home",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.homeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Shopee homepage feed",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/home-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the homepage category tiles from the credential-free `api/v4/pages/get_homepage_category_list` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-home-categories",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.homeCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee homepage category tiles",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/location-filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the \"Shipped From\" location facet groups and tag ids from the credential-free `api/v4/search/location_filter` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-location-filters",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.locationFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee location filter vocabulary",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/mall-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the official-shop (mall) category directory from Shopee's credential-free `api/v4/official_shop/get_categories` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-mall-categories",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.mallCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee's official-shop category directory",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/prefills": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Shopee's search-landing prefill/trending cards from the credential-free `api/v4/search/search_prefills` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-prefills",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.prefillsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee search landing prefills",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/search-filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the server-driven filter groups (locations, shipping, shop type, brands, category facets, payment, rating, condition) for a keyword or category context from the credential-free `api/v4/search/search_filter_config` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-search-filters",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Keyword context (keyword or category is required)",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "headphones"
+          },
+          {
+            "description": "Category context (keyword or category is required)",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "11000979"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.searchFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee search filter vocabulary",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/search-hints": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns server-ranked keyword hints for a prefix from the credential-free `api/v4/search/search_hint` JSON (distinct from search-suggestion: hint-panel keywords with rank/category metadata). Public, credential-free endpoint.",
+        "operationId": "shopee-search-hints",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Keyword prefix",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "phone"
+          },
+          {
+            "description": "Hint protocol version: 1 or 2 (default 2)",
+            "in": "query",
+            "name": "version",
+            "type": "integer",
+            "x-example": 2
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.searchHintsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee keyword hints",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/shop-info": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one shop public identity from the credential-free `api/v4/search/get_shop_info` JSON (works without the anti-content-signed shop/get_shop_base). Public, credential-free endpoint.",
+        "operationId": "shopee-shop-info",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Numeric Shopee shop id",
+            "in": "query",
+            "name": "shop_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 52784309
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.shopInfoResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve a Shopee shop identity",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/shops": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of the official-shop (mall) directory from the credential-free `api/v4/official_shop/get_shops` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-shops",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Shops to return (1-100, default 20)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Pagination offset (0-based)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.shopsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shopee official shops",
+        "tags": [
+          "shopee"
+        ]
+      }
+    },
+    "/shopee/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Shopee search autocomplete suggestions for a keyword prefix from the credential-free `api/v4/search/search_suggestion` JSON. Public, credential-free endpoint.",
+        "operationId": "shopee-suggest",
+        "parameters": [
+          {
+            "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+            "enum": [
+              "my",
+              "sg",
+              "id",
+              "th",
+              "vn",
+              "ph",
+              "tw",
+              "br",
+              "mx",
+              "co",
+              "cl"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "my"
+          },
+          {
+            "description": "Search keyword prefix",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "head"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopee.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shopee search suggestions",
+        "tags": [
+          "shopee"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "shopee"
+    }
+  ]
+}
