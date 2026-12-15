@@ -1,0 +1,1060 @@
+{
+  "platform": "shopee",
+  "operationCount": 15,
+  "operationIds": [
+    "shopee-banners",
+    "shopee-categories",
+    "shopee-category-detail",
+    "shopee-flash-sale",
+    "shopee-footer",
+    "shopee-home",
+    "shopee-home-categories",
+    "shopee-location-filters",
+    "shopee-mall-categories",
+    "shopee-prefills",
+    "shopee-search-filters",
+    "shopee-search-hints",
+    "shopee-shop-info",
+    "shopee-shops",
+    "shopee-suggest"
+  ],
+  "methods": {
+    "banners": "shopee-banners",
+    "categories": "shopee-categories",
+    "category_detail": "shopee-category-detail",
+    "flash_sale": "shopee-flash-sale",
+    "footer": "shopee-footer",
+    "home": "shopee-home",
+    "home_categories": "shopee-home-categories",
+    "location_filters": "shopee-location-filters",
+    "mall_categories": "shopee-mall-categories",
+    "prefills": "shopee-prefills",
+    "search_filters": "shopee-search-filters",
+    "search_hints": "shopee-search-hints",
+    "shop_info": "shopee-shop-info",
+    "shops": "shopee-shops",
+    "suggest": "shopee-suggest"
+  },
+  "operations": {
+    "shopee-banners": {
+      "id": "shopee-banners",
+      "method": "GET",
+      "path": "/shopee/banners",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "slot",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "HOME_CAROUSEL_01",
+            "HOME_SKINNY_01",
+            "HOME_NUZ_CAROUSEL_01",
+            "HOME_FLOATING",
+            "HOME_POPUP_01",
+            "HOME_MALL_01"
+          ]
+        },
+        {
+          "name": "space_key",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Banner slot: HOME_CAROUSEL_01, HOME_SKINNY_01, HOME_NUZ_CAROUSEL_01, HOME_FLOATING, HOME_POPUP_01, HOME_MALL_01 (default HOME_CAROUSEL_01)",
+          "enum": [
+            "HOME_CAROUSEL_01",
+            "HOME_SKINNY_01",
+            "HOME_NUZ_CAROUSEL_01",
+            "HOME_FLOATING",
+            "HOME_POPUP_01",
+            "HOME_MALL_01"
+          ],
+          "in": "query",
+          "name": "slot",
+          "type": "string",
+          "x-example": "HOME_CAROUSEL_01"
+        },
+        {
+          "description": "Raw PC-<CC>-<SLOT> space key override",
+          "in": "query",
+          "name": "space_key",
+          "type": "string",
+          "x-example": "PC-MY-HOME_CAROUSEL_01"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-categories": {
+      "id": "shopee-categories",
+      "method": "GET",
+      "path": "/shopee/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-category-detail": {
+      "id": "shopee-category-detail",
+      "method": "GET",
+      "path": "/shopee/category-detail",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "catids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Comma-separated category ids (max 20)",
+          "in": "query",
+          "name": "catids",
+          "required": true,
+          "type": "string",
+          "x-example": "11000979,11000993"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-flash-sale": {
+      "id": "shopee-flash-sale",
+      "method": "GET",
+      "path": "/shopee/flash-sale",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Cards to return (1-60, default 20)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Pagination offset (0-based)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-footer": {
+      "id": "shopee-footer",
+      "method": "GET",
+      "path": "/shopee/footer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-home": {
+      "id": "shopee-home",
+      "method": "GET",
+      "path": "/shopee/home",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-home-categories": {
+      "id": "shopee-home-categories",
+      "method": "GET",
+      "path": "/shopee/home-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-location-filters": {
+      "id": "shopee-location-filters",
+      "method": "GET",
+      "path": "/shopee/location-filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-mall-categories": {
+      "id": "shopee-mall-categories",
+      "method": "GET",
+      "path": "/shopee/mall-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-prefills": {
+      "id": "shopee-prefills",
+      "method": "GET",
+      "path": "/shopee/prefills",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-search-filters": {
+      "id": "shopee-search-filters",
+      "method": "GET",
+      "path": "/shopee/search-filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Keyword context (keyword or category is required)",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "headphones"
+        },
+        {
+          "description": "Category context (keyword or category is required)",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "11000979"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-search-hints": {
+      "id": "shopee-search-hints",
+      "method": "GET",
+      "path": "/shopee/search-hints",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Keyword prefix",
+          "in": "query",
+          "name": "keyword",
+          "required": true,
+          "type": "string",
+          "x-example": "phone"
+        },
+        {
+          "description": "Hint protocol version: 1 or 2 (default 2)",
+          "in": "query",
+          "name": "version",
+          "type": "integer",
+          "x-example": 2
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-shop-info": {
+      "id": "shopee-shop-info",
+      "method": "GET",
+      "path": "/shopee/shop-info",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "shop_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Numeric Shopee shop id",
+          "in": "query",
+          "name": "shop_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 52784309
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-shops": {
+      "id": "shopee-shops",
+      "method": "GET",
+      "path": "/shopee/shops",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Shops to return (1-100, default 20)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Pagination offset (0-based)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shopee-suggest": {
+      "id": "shopee-suggest",
+      "method": "GET",
+      "path": "/shopee/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ]
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shopee region: my, sg, id, th, vn, ph, tw, br, mx, co, cl (default my)",
+          "enum": [
+            "my",
+            "sg",
+            "id",
+            "th",
+            "vn",
+            "ph",
+            "tw",
+            "br",
+            "mx",
+            "co",
+            "cl"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "my"
+        },
+        {
+          "description": "Search keyword prefix",
+          "in": "query",
+          "name": "keyword",
+          "required": true,
+          "type": "string",
+          "x-example": "head"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
